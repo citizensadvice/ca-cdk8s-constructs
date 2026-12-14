@@ -1763,6 +1763,7 @@ class VerticalPodAutoscalerSpecTargetRef:
     name_mapping={
         "evict_after_oom_seconds": "evictAfterOomSeconds",
         "eviction_requirements": "evictionRequirements",
+        "initial_delay_seconds": "initialDelaySeconds",
         "min_replicas": "minReplicas",
         "update_mode": "updateMode",
     },
@@ -1773,6 +1774,7 @@ class VerticalPodAutoscalerSpecUpdatePolicy:
         *,
         evict_after_oom_seconds: typing.Optional[jsii.Number] = None,
         eviction_requirements: typing.Optional[typing.Sequence[typing.Union["VerticalPodAutoscalerSpecUpdatePolicyEvictionRequirements", typing.Dict[builtins.str, typing.Any]]]] = None,
+        initial_delay_seconds: typing.Optional[jsii.Number] = None,
         min_replicas: typing.Optional[jsii.Number] = None,
         update_mode: typing.Optional["VerticalPodAutoscalerSpecUpdatePolicyUpdateMode"] = None,
     ) -> None:
@@ -1783,6 +1785,7 @@ class VerticalPodAutoscalerSpecUpdatePolicy:
 
         :param evict_after_oom_seconds: evictAfterOOMSeconds specifies the time in seconds to wait after an OOM event before considering the pod for eviction. Pods that have OOMed in less than this time since start will be evicted.
         :param eviction_requirements: EvictionRequirements is a list of EvictionRequirements that need to evaluate to true in order for a Pod to be evicted. If more than one EvictionRequirement is specified, all of them need to be fulfilled to allow eviction.
+        :param initial_delay_seconds: initialDelaySeconds is the number of seconds after the VPA is created during which the Updater and Admission Controller treat the VPA as if UpdateMode were Off. The Recommender keeps publishing recommendations to status.recommendation, and the configured UpdateMode applies once the delay has passed. Must be between 1 and 7776000 (90 days). Only honored when the VPAInitialDelay feature gate is enabled.
         :param min_replicas: Minimal number of replicas which need to be alive for Updater to attempt pod eviction (pending other checks like PDB). Only positive values are allowed. Overrides global '--min-replicas' flag.
         :param update_mode: Controls when autoscaler applies changes to the pod resources. The default is 'Recreate'.
 
@@ -1792,6 +1795,7 @@ class VerticalPodAutoscalerSpecUpdatePolicy:
             type_hints = cached_type_hints(_typecheckingstub__2090e51372d1722715886f39b00478aa4a1a6c5c8b06379c6ccf82ad97b6e06b)
             check_type(argname="argument evict_after_oom_seconds", value=evict_after_oom_seconds, expected_type=type_hints["evict_after_oom_seconds"])
             check_type(argname="argument eviction_requirements", value=eviction_requirements, expected_type=type_hints["eviction_requirements"])
+            check_type(argname="argument initial_delay_seconds", value=initial_delay_seconds, expected_type=type_hints["initial_delay_seconds"])
             check_type(argname="argument min_replicas", value=min_replicas, expected_type=type_hints["min_replicas"])
             check_type(argname="argument update_mode", value=update_mode, expected_type=type_hints["update_mode"])
         self._values: typing.Dict[builtins.str, typing.Any] = {}
@@ -1799,6 +1803,8 @@ class VerticalPodAutoscalerSpecUpdatePolicy:
             self._values["evict_after_oom_seconds"] = evict_after_oom_seconds
         if eviction_requirements is not None:
             self._values["eviction_requirements"] = eviction_requirements
+        if initial_delay_seconds is not None:
+            self._values["initial_delay_seconds"] = initial_delay_seconds
         if min_replicas is not None:
             self._values["min_replicas"] = min_replicas
         if update_mode is not None:
@@ -1829,6 +1835,22 @@ class VerticalPodAutoscalerSpecUpdatePolicy:
         '''
         result = self._values.get("eviction_requirements")
         return typing.cast(typing.Optional[typing.List["VerticalPodAutoscalerSpecUpdatePolicyEvictionRequirements"]], result)
+
+    @builtins.property
+    def initial_delay_seconds(self) -> typing.Optional[jsii.Number]:
+        '''initialDelaySeconds is the number of seconds after the VPA is created during which the Updater and Admission Controller treat the VPA as if UpdateMode were Off.
+
+        The Recommender keeps publishing recommendations
+        to status.recommendation, and the configured UpdateMode applies once
+        the delay has passed.
+
+        Must be between 1 and 7776000 (90 days). Only honored when the
+        VPAInitialDelay feature gate is enabled.
+
+        :schema: VerticalPodAutoscalerSpecUpdatePolicy#initialDelaySeconds
+        '''
+        result = self._values.get("initial_delay_seconds")
+        return typing.cast(typing.Optional[jsii.Number], result)
 
     @builtins.property
     def min_replicas(self) -> typing.Optional[jsii.Number]:
@@ -2886,6 +2908,7 @@ def _typecheckingstub__2090e51372d1722715886f39b00478aa4a1a6c5c8b06379c6ccf82ad9
     *,
     evict_after_oom_seconds: typing.Optional[jsii.Number] = None,
     eviction_requirements: typing.Optional[typing.Sequence[typing.Union[VerticalPodAutoscalerSpecUpdatePolicyEvictionRequirements, typing.Dict[builtins.str, typing.Any]]]] = None,
+    initial_delay_seconds: typing.Optional[jsii.Number] = None,
     min_replicas: typing.Optional[jsii.Number] = None,
     update_mode: typing.Optional[VerticalPodAutoscalerSpecUpdatePolicyUpdateMode] = None,
 ) -> None:
