@@ -1226,6 +1226,10 @@ class ProbeSpecFallbackScrapeProtocol(enum.Enum):
     '''OpenMetricsText0.0.1.'''
     OPEN_METRICS_TEXT1_0_0 = "OPEN_METRICS_TEXT1_0_0"
     '''OpenMetricsText1.0.0.'''
+    OPEN_METRICS_TEXT2_0_0 = "OPEN_METRICS_TEXT2_0_0"
+    '''OpenMetricsText2.0.0.'''
+    OPEN_METRICS_TEXT2_0_0_HYPHEN_RC = "OPEN_METRICS_TEXT2_0_0_HYPHEN_RC"
+    '''OpenMetricsText2.0.0-rc.'''
     PROMETHEUS_TEXT0_0_4 = "PROMETHEUS_TEXT0_0_4"
     '''PrometheusText0.0.4.'''
     PROMETHEUS_TEXT1_0_0 = "PROMETHEUS_TEXT1_0_0"
@@ -3104,9 +3108,11 @@ class ProbeSpecScrapeProtocols(enum.Enum):
 
     - ``OpenMetricsText0.0.1``
     - ``OpenMetricsText1.0.0``
+    - ``OpenMetricsText2.0.0`` (requires Prometheus >= v3.15.0)
+    - ``OpenMetricsText2.0.0-rc`` (requires Prometheus >= v3.17.0)
     - ``PrometheusProto``
     - ``PrometheusText0.0.4``
-    - ``PrometheusText1.0.0``
+    - ``PrometheusText1.0.0`` (requires Prometheus >= v3.0.0)
 
     :schema: ProbeSpecScrapeProtocols
     '''
@@ -3117,6 +3123,10 @@ class ProbeSpecScrapeProtocols(enum.Enum):
     '''OpenMetricsText0.0.1.'''
     OPEN_METRICS_TEXT1_0_0 = "OPEN_METRICS_TEXT1_0_0"
     '''OpenMetricsText1.0.0.'''
+    OPEN_METRICS_TEXT2_0_0 = "OPEN_METRICS_TEXT2_0_0"
+    '''OpenMetricsText2.0.0.'''
+    OPEN_METRICS_TEXT2_0_0_HYPHEN_RC = "OPEN_METRICS_TEXT2_0_0_HYPHEN_RC"
+    '''OpenMetricsText2.0.0-rc.'''
     PROMETHEUS_TEXT0_0_4 = "PROMETHEUS_TEXT0_0_4"
     '''PrometheusText0.0.4.'''
     PROMETHEUS_TEXT1_0_0 = "PROMETHEUS_TEXT1_0_0"
